@@ -1,0 +1,30 @@
+{
+    "name": "kaely/vitalcomite",
+    "description": "VitalComité - Núcleo de gestión para comités de propietarios",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "KaelyTech",
+            "email": "dev@kaely.tech"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^12.0",
+        "filament/filament": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kaely\\VitalComite\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Kaely\\VitalComite\\VitalComiteServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable"
+}
