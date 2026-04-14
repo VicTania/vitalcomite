@@ -27,12 +27,24 @@ class VitalComiteServiceProvider extends ServiceProvider
         // Cargar migraciones
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
 
-        // Registrar assets de Filament si está disponible
+        // Registrar assets de Filament si está disponible y los archivos existen
         if (class_exists(FilamentAsset::class)) {
-            FilamentAsset::register([
-                Css::make('vitalcomite-styles', __DIR__ . '/../resources/dist/vitalcomite.css'),
-                Js::make('vitalcomite-scripts', __DIR__ . '/../resources/dist/vitalcomite.js'),
-            ], 'kaely/vitalcomite');
+            $assets = [];
+
+            $cssPath = __DIR__ . '/../resources/dist/vitalcomite.css';
+            $jsPath = __DIR__ . '/../resources/dist/vitalcomite.js';
+
+            if (file_exists($cssPath)) {
+                $assets[] = Css::make('vitalcomite-styles', $cssPath);
+            }
+
+            if (file_exists($jsPath)) {
+                $assets[] = Js::make('vitalcomite-scripts', $jsPath);
+            }
+
+            if (!empty($assets)) {
+                FilamentAsset::register($assets, 'kaely/vitalcomite');
+            }
         }
 
         // Cargar vistas
